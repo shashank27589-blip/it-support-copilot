@@ -36,7 +36,7 @@ FastAPI ──► LangGraph workflow
                  └──► Hugging Face MiniLM embeddings
 ```
 
-The workflow uses Groq for chat and the local Hugging Face `sentence-transformers/all-MiniLM-L6-v2` model for embeddings.
+The workflow uses Groq for chat and the 384-dimension Hugging Face MiniLM model through Qdrant FastEmbed's lower-memory ONNX Runtime.
 
 ## 5. Agentic RAG Workflow
 
@@ -55,7 +55,7 @@ The workflow uses Groq for chat and the local Hugging Face `sentence-transformer
 |---|---|---|
 | Workflow | LangGraph | Routes and coordinates retrieval steps |
 | Chat | Groq (`openai/gpt-oss-20b`) | Generates assistant responses via the OpenAI-compatible API |
-| Embeddings | Hugging Face `all-MiniLM-L6-v2` | Creates 384-dimension document/query vectors locally |
+| Embeddings | Hugging Face `all-MiniLM-L6-v2` via FastEmbed ONNX Runtime | Creates 384-dimension document/query vectors with a small runtime |
 | Vector database | Pinecone | Stores and retrieves private knowledge chunks |
 | Web search | Tavily | Fallback search when private evidence is insufficient |
 | API | FastAPI | Serves chat, health, and ingestion endpoints |
@@ -118,7 +118,7 @@ Copy `.env.example` to `.env` and enter your own credentials. Never commit `.env
 python ingest_sample_kb.py
 ```
 
-This requires valid Groq and Pinecone credentials. Hugging Face downloads the embedding model on first run. The Pinecone index must have 384 dimensions for the configured MiniLM model.
+This requires valid Groq and Pinecone credentials. FastEmbed downloads the ONNX embedding model on first use. The Pinecone index must have 384 dimensions for the configured MiniLM model.
 
 ### Step 5: Run the application
 
