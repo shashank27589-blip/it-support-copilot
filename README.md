@@ -2,7 +2,6 @@
 
 ### FDE portfolio project: an IT support assistant that grounds answers in a private knowledge base and uses web search when internal evidence is not enough.
 
-This repository customizes the [Enterprise IT Support Agentic RAG Copilot](https://github.com/entbappy/Enterprise-IT-Support-Agentic-RAG-Copilot). The application and deployment setup here have been adapted for this portfolio project. The upstream Apache 2.0 license is retained.
 
 ## 2. Business Problem
 
