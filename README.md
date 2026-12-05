@@ -32,10 +32,11 @@ Web UI (HTML/CSS/JS)
 FastAPI ──► LangGraph workflow
                  ├──► Pinecone private KB
                  ├──► Tavily web search (fallback)
-                 └──► OpenAI chat + embeddings
+                 ├──► Groq LLM
+                 └──► Hugging Face MiniLM embeddings
 ```
 
-The checked-in implementation uses OpenAI for chat and embeddings. It does not currently use Groq or HuggingFace embeddings.
+The workflow uses Groq for chat and the local Hugging Face `sentence-transformers/all-MiniLM-L6-v2` model for embeddings.
 
 ## 5. Agentic RAG Workflow
 
@@ -53,15 +54,14 @@ The checked-in implementation uses OpenAI for chat and embeddings. It does not c
 | Component | Technology | Role |
 |---|---|---|
 | Workflow | LangGraph | Routes and coordinates retrieval steps |
-| Chat and embeddings | OpenAI | Generates responses and document/query embeddings |
+| Chat | Groq (`openai/gpt-oss-20b`) | Generates assistant responses via the OpenAI-compatible API |
+| Embeddings | Hugging Face `all-MiniLM-L6-v2` | Creates 384-dimension document/query vectors locally |
 | Vector database | Pinecone | Stores and retrieves private knowledge chunks |
 | Web search | Tavily | Fallback search when private evidence is insufficient |
 | API | FastAPI | Serves chat, health, and ingestion endpoints |
 | UI | HTML, CSS, JavaScript | Browser chat interface |
 | Audit | SQLite | Stores basic chat audit records |
 | Packaging | Docker | Builds the deployment container |
-
-The current repository does not use HuggingFace `all-MiniLM-L6-v2`; verify the application and dependencies before changing the documented model stack.
 
 ## 7. Project Structure
 
@@ -100,9 +100,9 @@ Copy `.env.example` to `.env` and enter your own credentials. Never commit `.env
 
 | Variable | Purpose |
 |---|---|
-| `OPENAI_API_KEY` | OpenAI chat and embedding access |
-| `OPENAI_MODEL` | Chat model name |
-| `EMBEDDING_MODEL` | Embedding model name |
+| `GROQ_API_KEY` | Groq chat access |
+| `GROQ_MODEL` | Groq model name |
+| `EMBEDDING_MODEL` | Local Hugging Face embedding model |
 | `PINECONE_API_KEY` | Pinecone access |
 | `PINECONE_INDEX_NAME` | Vector index name |
 | `PINECONE_NAMESPACE` | Namespace for private knowledge |
@@ -118,7 +118,7 @@ Copy `.env.example` to `.env` and enter your own credentials. Never commit `.env
 python ingest_sample_kb.py
 ```
 
-This requires valid OpenAI and Pinecone credentials and a compatible index configuration. The configured index must support the selected embedding model's vector dimension.
+This requires valid Groq and Pinecone credentials. Hugging Face downloads the embedding model on first run. The Pinecone index must have 384 dimensions for the configured MiniLM model.
 
 ### Step 5: Run the application
 
@@ -151,7 +151,7 @@ Upload a supported PDF, TXT, Markdown, or DOCX file through `POST /api/ingest` w
 ### Deploy to Render
 
 1. Push the repository to GitHub and create a Render Blueprint using `render.yaml` (or create a Docker Web Service).
-2. Set the required service environment variables in Render: `OPENAI_API_KEY`, `PINECONE_API_KEY`, `TAVILY_API_KEY`, and a strong unique `ADMIN_API_KEY`. Set the Pinecone index and namespace to match the index you populated.
+2. Set the required service environment variables in Render: `GROQ_API_KEY`, `PINECONE_API_KEY`, `TAVILY_API_KEY`, and a strong unique `ADMIN_API_KEY`. Set the Pinecone index and namespace to match the index you populated.
 3. Deploy and confirm the service health at `/api/health`.
 4. Send a sample request to `/api/chat` and verify that the answer and citations make sense for your configured knowledge base.
 

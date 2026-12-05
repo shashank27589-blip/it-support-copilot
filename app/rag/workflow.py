@@ -16,12 +16,13 @@ _web_search = None
 def llm():
     global _llm
     if _llm is None:
-        if not settings.openai_api_key:
-            raise RuntimeError("OPENAI_API_KEY is missing")
+        if not settings.groq_api_key:
+            raise RuntimeError("GROQ_API_KEY is missing")
         _llm = ChatOpenAI(
-            model=settings.openai_model,
+            model=settings.groq_model,
             temperature=0,
-            api_key=settings.openai_api_key,
+            api_key=settings.groq_api_key,
+            base_url="https://api.groq.com/openai/v1",
         )
     return _llm
 

@@ -9,7 +9,7 @@ services:
         value: IT Support Copilot
       - key: APP_ENV
         value: production
-      - key: OPENAI_API_KEY
+      - key: GROQ_API_KEY
         sync: false
       - key: PINECONE_API_KEY
         sync: false
@@ -21,10 +21,10 @@ services:
         value: fde-it-support-rag
       - key: PINECONE_NAMESPACE
         value: company-it-kb
-      - key: OPENAI_MODEL
-        value: gpt-4o-mini
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
       - key: EMBEDDING_MODEL
-        value: text-embedding-3-small
+        value: sentence-transformers/all-MiniLM-L6-v2
       - key: TOP_K
         value: "4"
       - key: MAX_RETRIES
