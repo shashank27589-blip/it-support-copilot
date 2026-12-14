@@ -227,3 +227,5 @@ data/audit.db-journal
 *.db
 uploads/*
 !uploads/.gitkeep
+
+.git-backup/
