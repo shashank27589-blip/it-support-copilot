@@ -1,0 +1,9 @@
+0000000000000000000000000000000000000000 13c28ddef1610fafb82d17ae0fac20ece35d33bb shashank27589-blip <shashank27589@gmail.com> 1795346334 +0530	clone: from https://github.com/entbappy/Enterprise-IT-Support-Agentic-RAG-Copilot.git
+13c28ddef1610fafb82d17ae0fac20ece35d33bb 1a89dc51e7126c998e02f9e80a6f3137538cecb0 shashank27589-blip <shashank27589@gmail.com> 1795429199 +0530	commit: Customize IT Support Copilot
+1a89dc51e7126c998e02f9e80a6f3137538cecb0 8bf3e42704e11aaa00d1b09180df610c7ed739e3 shashank27589-blip <shashank27589@gmail.com> 1796497515 +0530	commit: Document IT support copilot accurately
+8bf3e42704e11aaa00d1b09180df610c7ed739e3 a31e303b275c938224dcf6646c3b8134f03b669d shashank27589-blip <shashank27589@gmail.com> 1796498008 +0530	commit: Align Pinecone deployment configuration
+a31e303b275c938224dcf6646c3b8134f03b669d f366e27f4dd0820183a8fc15eaef1c037577a315 shashank27589-blip <shashank27589@gmail.com> 1796498301 +0530	rebase (start): checkout origin/main
+f366e27f4dd0820183a8fc15eaef1c037577a315 8ea50fe3894d857bf11eb33aa3cdca0382b0f29b shashank27589-blip <shashank27589@gmail.com> 1796498301 +0530	rebase (pick): Align Pinecone deployment configuration
+8ea50fe3894d857bf11eb33aa3cdca0382b0f29b 8ea50fe3894d857bf11eb33aa3cdca0382b0f29b shashank27589-blip <shashank27589@gmail.com> 1796498301 +0530	rebase (finish): returning to refs/heads/main
+8ea50fe3894d857bf11eb33aa3cdca0382b0f29b 0fe807783986aa441de1f63c1ccb1956e138eb98 shashank27589-blip <shashank27589@gmail.com> 1796501713 +0530	commit: Use Groq and MiniLM for copilot RAG
+0fe807783986aa441de1f63c1ccb1956e138eb98 9d1149f02181c5be535ae171c34408ad94acaea2 shashank27589-blip <shashank27589@gmail.com> 1796504928 +0530	commit: Reduce Render embedding memory with ONNX
